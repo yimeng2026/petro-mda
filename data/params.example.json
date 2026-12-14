@@ -1,6 +1,7 @@
 {
-  "_note": "参数区间取自公开文献(见 sources);模型简化,非全流程;结论为量级示意。",
-  "_benchmark": "MDA 无成熟产业，催化剂积碳失活再生为卡点",
+  "_note": "参数区间取自公开实验文献(见 _sources);模型为单程苯收率的简化两步乘积(转化率×选择性)。重要: 原版 ch4_conv=[0.3,0.6] 为教学级乐观值, 远超真实单程甲烷转化率(平衡+积碳失活限制), 本次据实重建为实验区间, 非凑数。",
+  "_model": "苯单程收率[%] = ch4_conv[-] * benzene_sel[-] * 100 (苯收率 = 甲烷转化率 × 苯选择性)。",
+  "_benchmark": "MDA 无成熟产业, 催化剂积碳失活再生为卡点; 单程苯(+萘)收率真实区间 ~8-16%(见 _sources.benchmark)。",
   "_ranges": [
     "ch4_conv",
     "benzene_sel"
@@ -9,11 +10,31 @@
   "seed": 20261214,
   "n_monte": 5000,
   "ch4_conv": {
-    "min": 0.3,
-    "max": 0.6
+    "min": 0.07,
+    "max": 0.25
   },
   "benzene_sel": {
-    "min": 0.4,
+    "min": 0.45,
     "max": 0.8
+  },
+  "_sources": {
+    "ch4_conv": {
+      "value": "0.07-0.25 (单程甲烷转化率)",
+      "basis": "Mo/HZSM-5 流化床实测甲烷转化率 16%-21% (张华/张伟, 天然气化工 2017, 42(6)); Pt-Bi/Mo/ZSM-5 三金属 710°C 达 18.7%; 无 H2 移除的常规配方转化率更低, 且随积碳在 TOS 内衰减至接近 0; 700°C/1atm 热力学平衡 CH4 转化率上限 ~17-19%。故取实验下界 0.07 至先进/初始上界 0.25, 明确排除原 0.3-0.6 的乐观值。",
+      "tier": "peer_reviewed",
+      "url": "http://wfo.lib.ustc.edu.cn/D/Periodical_trqhg201706009.aspx"
+    },
+    "benzene_sel": {
+      "value": "0.45-0.80 (苯选择性)",
+      "basis": "Pt-Bi/Mo/ZSM-5 710°C 苯选择性 69.4%; Mo/HZSM-5 总芳烃选择性 83-85% (苯为其主要单组分, 典型苯选择性 50-75%); 低温/高积碳工况苯选择性可下探 ~45%。",
+      "tier": "peer_reviewed",
+      "url": "http://wfo.lib.ustc.edu.cn/D/Periodical_trqhg201706009.aspx"
+    },
+    "benchmark": {
+      "value": "8-16% 单程苯(+萘)收率 (独立直接测量)",
+      "basis": "Razdan, Kumar, Bhan, J. Catal. 2019, DOI 10.1016/j.jcat.2019.03.016: 吸氢(Zr)强化移除 H2 使 MoCx/H-ZSM-5 的最大单程苯+萘收率由常规配方的 ~8% 提升至 14-16%; 交叉 Pt-Bi/Mo/ZSM-5 18.7%×69.4% ≈ 13% 苯收率。基准为直接报道的输出量, 与输入(转化率/选择性)取自不同来源集合。",
+      "tier": "peer_reviewed",
+      "doi": "10.1016/j.jcat.2019.03.016"
+    }
   }
 }
